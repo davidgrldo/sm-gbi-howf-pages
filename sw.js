@@ -1,11 +1,11 @@
 // Only exact public asset URLs are eligible. Never handle POST, OAuth, redirects or API data.
 const prefix='sm-gbi-howf-pages:static:'
-const build='9886ae414f7323d86f'
+const build='f946ed00b7d85ffdfe'
 const cacheName=prefix+build
 const url=path=>new URL(path,self.registration.scope).href
 const shell=url('index.html')
-const initial=['index.html','style.css?v=perf-3','js/config.js','js/boot.js?v=perf-3','js/sm.js?v=perf-3','assets/jakarta.woff2','assets/icon.svg','assets/hero.webp'].map(url)
-const allowed=new Set([...initial,url('js/excel.js?v=perf-3'),url('js/exceljs.min.js')])
+const initial=['index.html','style.css?v=perf-4','js/config.js','js/boot.js?v=perf-4','js/sm.js?v=perf-4','assets/jakarta.woff2','assets/icon.svg','assets/hero.webp'].map(url)
+const allowed=new Set([...initial,url('js/excel.js?v=perf-4'),url('js/exceljs.min.js')])
 async function asset(key){
  const res=await fetch(key,{credentials:'omit',cache:'no-cache',redirect:'error'})
  if(res.ok&&res.type==='basic'&&res.url===key){
