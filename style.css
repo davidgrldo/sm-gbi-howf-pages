@@ -811,3 +811,8 @@ nav{flex:none;overflow:visible}
 .hero .actions{gap:8px}
 .hero button{padding-inline:11px}
 }
+
+#sideTip{position:fixed;z-index:20;pointer-events:none;padding:8px 12px;border-radius:9px;background:#30284d;color:white;font-size:13px;font-weight:650;box-shadow:0 4px 14px #241c4626}
+#sideTip:before{content:"";position:absolute;left:-4px;top:calc(50% - 4px);width:8px;height:8px;background:inherit;transform:rotate(45deg)}
+#sessionNotice:not(:empty){position:sticky;top:0;z-index:4;background:#fff1d8;border-bottom:1px solid #f2dbac;color:#754506;padding:10px 20px;text-align:center;font-size:14px;font-weight:650}
+.loginMode #sessionNotice{display:none}
