@@ -1049,3 +1049,15 @@ nav{flex:none;overflow:visible}
 .working::after{content:"";position:fixed;inset:0 0 auto;height:3px;z-index:1000;background-image:linear-gradient(100deg,#edeaf8 25%,var(--purple) 50%,#edeaf8 75%)}
 @keyframes howfLoad{to{background-position:-220% 0}}
 @media(prefers-reduced-motion:reduce){.loadingRows i,.working::after{animation:none}}
+
+/* A cached preview has no private rows or active controls. */
+.quickView{max-width:760px;margin:clamp(22px,8vh,94px) auto;padding:clamp(18px,4vw,36px);overflow-wrap:anywhere}
+.quickView h2{font-size:clamp(22px,4vw,28px);margin:20px 0 8px}
+.quickView p,.quickView small{color:var(--muted,#656279);line-height:1.6}
+.quickView .quickStatus{display:flex;align-items:center;gap:10px;color:var(--purple);font-weight:700}
+.quickView .spinner{height:18px;width:18px;margin:0;display:inline-block}
+.quickGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.quickGrid div{padding:16px 12px;background:#f6f3ff;border-radius:14px;font-size:13px}
+.quickGrid b{display:block;font-size:26px;margin-top:7px;color:#5031aa}
+#sync{overflow-wrap:anywhere}
+@media(max-width:630px){.quickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
