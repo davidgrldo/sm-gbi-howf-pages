@@ -1040,3 +1040,12 @@ nav{flex:none;overflow:visible}
  #gsmCount{align-self:center}
  .gsmResults{grid-column:1/-1}
 }
+
+.loadingRows{display:grid;gap:14px;margin:26px auto 0;width:min(80vw,420px)}
+.loadingRows i,.working::after{background:linear-gradient(100deg,#edeaf8 15%,#faf9ff 45%,#edeaf8 75%);background-size:220% 100%;animation:howfLoad 1.4s ease infinite}
+.loadingRows i{height:16px;border-radius:8px}
+.loadingRows i:nth-child(2){width:85%}
+.loadingRows i:last-child{width:63%}
+.working::after{content:"";position:fixed;inset:0 0 auto;height:3px;z-index:1000;background-image:linear-gradient(100deg,#edeaf8 25%,var(--purple) 50%,#edeaf8 75%)}
+@keyframes howfLoad{to{background-position:-220% 0}}
+@media(prefers-reduced-motion:reduce){.loadingRows i,.working::after{animation:none}}
