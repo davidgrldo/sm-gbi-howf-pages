@@ -816,3 +816,73 @@ nav{flex:none;overflow:visible}
 #sideTip:before{content:"";position:absolute;left:-4px;top:calc(50% - 4px);width:8px;height:8px;background:inherit;transform:rotate(45deg)}
 #sessionNotice:not(:empty){position:sticky;top:0;z-index:4;background:#fff1d8;border-bottom:1px solid #f2dbac;color:#754506;padding:10px 20px;text-align:center;font-size:14px;font-weight:650}
 .loginMode #sessionNotice{display:none}
+
+/* Ruang pelayanan GSM */
+.hub,.hubRow,.hubLine>div,.hubGrid>div,.hubChild .person{min-width:0;overflow-wrap:anywhere}
+.hub .title .icon{background:white;border:1px solid var(--line);width:44px;height:44px;border-radius:13px}
+.hub .title .actions{width:auto}
+.hub .title>div:first-child{flex:1}
+.hubGrid,.hubStats{display:grid;gap:18px}
+.hubGrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+.hubStats{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}
+.hubStats>*{border-radius:17px;background:white;border:1px solid var(--line);padding:20px;color:#706a88;display:grid;gap:4px;font-size:14px;text-align:center}
+.hubStats b{display:block;color:var(--ink);font-size:26px;line-height:1.35}
+.homeStats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.homeStats button{display:flex;justify-content:flex-start;gap:14px;text-align:left}
+.homeStats .tile{height:44px;width:44px;border-radius:14px}
+.homeStats button:hover,.hubChild:hover{background:#fbfaff;color:var(--purple)}
+.hub .quiet{padding:5px 0 10px;font-size:14px;line-height:1.7}
+.hub .panelhead{gap:8px;flex-wrap:wrap}
+.hub .panelhead .text{font-size:13px;padding-inline:4px;gap:4px}
+.hub .panelhead h3{font-size:17px;gap:8px}
+.hub .panelhead h3 svg,.hub .listitem>svg{flex:none}
+.hubGrid .listitem>svg:last-child,.hubChild>svg{margin-left:auto;color:#8d88a3}
+.hubRow{padding:17px 0;display:grid;gap:11px;border-bottom:1px solid var(--line);font-size:15px}
+.hubRow:first-child{padding-top:0}
+.hubRow:last-child{border:none;padding-bottom:0}
+.hubRow small,.hubLine small{font-size:13px;margin-top:3px}
+.hubRow .actions,.hubNames,.teamTabs{display:flex;gap:8px;flex-wrap:wrap}
+.hubRow .actions:empty,.hubRow p:empty{display:none}
+.hubRow .actions button,.teamTabs button{padding:9px 13px;font-size:14px;gap:6px}
+.hub .badge{white-space:normal;text-align:left}
+.hubLine{display:flex;align-items:center;gap:14px}
+.hubLine strong{font-size:16px}
+.hubDate{display:grid;place-content:center;flex:none;color:#6740c7;background:#f2edff;border:1px solid #e7ddff;border-radius:14px;width:54px;height:62px;line-height:1.2;font-weight:800;font-size:12px;text-transform:uppercase;text-align:center}
+.hubDate b{font-size:23px}
+.hubMonth{display:flex;align-items:center;justify-content:space-between;max-width:340px;background:white;border:1px solid var(--line);border-radius:13px;padding:2px}
+.hubMonth .filter{border:0;justify-content:center;flex:1;padding:0 5px;gap:6px}
+.hubMonth input{cursor:pointer}
+.hub .toolbar>select{width:auto;max-width:100%}
+.hubForm,.hubForm label{display:grid;gap:8px;min-width:0}
+.hubForm{gap:14px;margin-block:16px}
+.hubForm label,#swapForm label{font-size:14px;font-weight:700}
+.hubForm textarea{border:1px solid var(--line);border-radius:12px;min-height:104px;width:100%;padding:12px;resize:vertical;font:inherit;font-weight:500}
+#swapForm select,.hubForm input,.hubForm select{min-width:0;width:100%}
+.postBody{white-space:pre-line;font-size:14px;color:#59546e}
+.hubLink{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--purple);padding-block:8px}
+.hub .note.gap{justify-content:flex-start;width:100%;text-align:left}
+@container (max-width:820px){.hubGrid{grid-template-columns:minmax(0,1fr)}.homeStats button{padding:14px}}
+@media(max-width:820px),(max-width:960px) and (max-height:480px){
+ .hubGrid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .hubStats{gap:8px;margin:15px 0}
+ .hubStats>*{padding:13px 3px;border-radius:15px;font-size:12px}
+ .homeStats button{flex-direction:column;gap:5px;text-align:center;justify-content:center}
+ .homeStats .tile{height:34px;width:34px;border-radius:11px}
+ .hubStats b{font-size:22px}
+ .hub .hero h1{font-size:23px}
+ .hub .hero p{font-size:13px}
+ .hub .hero button{font-size:13px;min-height:42px;padding:8px 13px}
+ .hub .hero .actions{width:auto}
+ .hub .panelhead h3{flex:auto;font-size:16px}
+ .hub .listitem{gap:9px}
+ .hub .panelhead .text{min-height:36px}
+ .hub .toolbar>select,.hubMonth,.hub .tabs{width:100%;max-width:none}
+ .hub .tabs button{flex:1}
+ .hubRow .actions button{padding:9px;font-size:13px}
+ .hub .title{flex-wrap:nowrap}
+ .hub .title h1{font-size:24px}
+ .hub .title .actions{flex:none}
+ .teamTabs button{font-size:13px;padding:8px 11px;flex:auto}
+ .hub .panelhead{margin-bottom:8px}
+ .hubForm textarea{font-size:16px}
+}
