@@ -1051,18 +1051,57 @@ nav{flex:none;overflow:visible}
 @media(prefers-reduced-motion:reduce){.loadingRows i,.working::after{animation:none}}
 
 /* A cached preview has no private rows or active controls. */
-.quickView{max-width:760px;margin:clamp(22px,8vh,94px) auto;padding:clamp(18px,4vw,36px);overflow-wrap:anywhere}
-.quickView h2{font-size:clamp(22px,4vw,28px);margin:20px 0 8px}
-.quickView p,.quickView small{color:var(--muted,#656279);line-height:1.6}
-.quickView .quickStatus{display:flex;align-items:center;gap:10px;color:var(--purple);font-weight:700}
-.quickView .spinner{height:18px;width:18px;margin:0;display:inline-block}
-.quickGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
-.quickGrid div{padding:16px 12px;background:#f6f3ff;border-radius:14px;font-size:13px}
-.quickGrid b{display:block;font-size:26px;margin-top:7px;color:#5031aa}
 #sync{overflow-wrap:anywhere}
-@media(max-width:630px){.quickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 
 /* Avoid horizontal scrolling for millisecond distributions on small phones. */
 .traceMetrics .listitem{flex-wrap:wrap;gap:4px 10px;padding:9px 0}
 .traceMetrics strong{font-variant-numeric:tabular-nums;font-size:.86rem;overflow-wrap:anywhere}
 @media(max-width:520px){.traceMetrics .listitem{align-items:flex-start;flex-direction:column}}
+
+/* Read-only preview and quiet progress feedback */
+.top{position:relative}
+#syncBadge:not([hidden]){display:flex;align-items:center;justify-content:center;gap:7px;color:#5633b8;font-size:12px;font-weight:700;pointer-events:none}
+#syncBadge i{width:15px;height:15px;flex:none;border-radius:50%;border:2px solid #d6c9fb;border-top-color:#6340d3;animation:howfSync .85s linear infinite}
+@keyframes howfSync{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#syncBadge i{animation:none}}
+.loginMode #syncBadge{position:absolute;right:0}
+@media(max-width:820px),(max-width:960px) and (max-height:480px){
+ #syncBadge:not([hidden]) span{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ body:not(.loginMode) #syncBadge{position:absolute;left:0;bottom:0;width:100%;transform:translateY(50%)}
+ #syncBadge i{box-shadow:0 0 0 3px white;background:white}
+}
+@media(min-width:961px),(min-width:821px) and (min-height:481px){
+ body:not(.loginMode) #syncBadge{position:absolute;top:68px;left:0;right:0}
+ .compactSide:not(.loginMode) #syncBadge span{display:none}
+ @media(max-height:640px){body:not(.loginMode) #syncBadge{top:48px}}
+}
+.quickView{overflow-wrap:anywhere;display:grid;gap:18px}
+.quickView .hero p{margin:10px 0 0;line-height:1.7;color:#54486f}
+.quickView h2{font-size:clamp(16px,3.5vw,21px);margin:0}
+.quickView .metric{pointer-events:none}
+.previewPanels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.previewPanels .panel{padding:20px;min-width:0}
+.previewPanels h3{margin:0 0 12px}
+.previewPanels .listitem{padding:10px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+.previewClasses{display:flex;flex-wrap:wrap;gap:8px}
+.previewClasses span{background:var(--light);color:#5337a8;border-radius:12px;padding:7px 12px;font-size:13px;font-weight:700}
+@media(max-width:630px){
+ .quickView{gap:14px}
+ .quickView .hero h1,.quickView .hero p{max-width:60%}
+ .quickView .hero{min-height:140px}
+ .quickView .metric{gap:9px;padding:14px 10px;min-width:0}
+ .quickView .tile{width:34px;height:34px;border-radius:10px}
+ .quickView .key{font-size:12px}
+ .quickView .number{font-size:22px}
+ .previewPanels .panel{padding:16px}
+}
+.probeCard{padding:15px;border-radius:16px;background:#f6f3ff;margin:15px 0;overflow-wrap:anywhere}
+.probeCard h3{margin:0}
+.probeCard p,.probeCard small{font-size:13px;line-height:1.55;color:#594f73}
+.probeCard small:not(:empty){display:block;margin-top:10px}
+#probeTable table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}
+#probeTable :is(th,td){background:none;font-size:12px;white-space:normal;padding:6px 2px;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#probeTable th:first-child{text-align:left;width:35%}
+.cacheDetails{margin:18px 0}
+.cacheDetails summary,#modal details summary{cursor:pointer;font-weight:650}
