@@ -1061,3 +1061,8 @@ nav{flex:none;overflow:visible}
 .quickGrid b{display:block;font-size:26px;margin-top:7px;color:#5031aa}
 #sync{overflow-wrap:anywhere}
 @media(max-width:630px){.quickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Avoid horizontal scrolling for millisecond distributions on small phones. */
+.traceMetrics .listitem{flex-wrap:wrap;gap:4px 10px;padding:9px 0}
+.traceMetrics strong{font-variant-numeric:tabular-nums;font-size:.86rem;overflow-wrap:anywhere}
+@media(max-width:520px){.traceMetrics .listitem{align-items:flex-start;flex-direction:column}}
