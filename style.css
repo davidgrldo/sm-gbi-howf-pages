@@ -1224,3 +1224,9 @@ dialog>#releaseNotice{text-align:left;border-radius:10px;margin:12px 0}
 .importReview .hasIssue{background:#fff5f4}
 .importReview ul{padding-left:18px;margin:6px 0 0;color:#99263e}
 #legacyOwner{display:block;margin-top:4px;width:100%;font-size:16px}
+
+/* Keep write status visible inside native dialogs, including the iOS top layer. */
+#modal .verifyStatus{position:sticky;bottom:0;background:#f0ecff;color:#422987;padding:12px;z-index:4}
+#modal .saveWarning,.savedImport{overflow-wrap:anywhere;padding:12px;border-radius:12px;margin:12px 0}
+#modal .saveWarning{background:#fff1f2;color:#991b36}
+.savedImport{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#e5f8ef;color:#176443}
