@@ -1105,3 +1105,26 @@ nav{flex:none;overflow:visible}
 #probeTable th:first-child{text-align:left;width:35%}
 .cacheDetails{margin:18px 0}
 .cacheDetails summary,#modal details summary{cursor:pointer;font-weight:650}
+
+/* Verified refresh, including narrow mobile headers and the collapsed sidebar. */
+#verifyNow[aria-busy=true] svg{animation:howfSync .9s linear infinite}
+#lastCheck{display:block;font-size:11px;color:var(--muted);font-weight:500}
+@media(max-width:980px){
+ .top #user{gap:3px;flex:none}
+ .top #user .icon{width:40px;height:44px;padding:0}
+ .top #user .profile{padding-left:8px;gap:4px}
+ .top #user .sideText{display:none}
+}
+@media(max-width:375px){
+ body:not(.loginMode) .top .brand{font-size:16px;gap:3px;letter-spacing:-.8px}
+ body:not(.loginMode) .top .brand svg{width:26px}
+ .top #user .profile svg:last-child{display:none}
+ .top #user .icon{width:36px}
+}
+@media(prefers-reduced-motion:reduce){#verifyNow[aria-busy=true] svg{animation:none}}
+.v7metrics{border:1px solid var(--line);padding:15px;border-radius:16px;margin:16px 0}
+.v7metrics h3{margin:0}
+.v7metrics p,.v7line small{font-size:13px;line-height:1.55;color:var(--muted)}
+.v7line{display:flex;gap:4px 10px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:14px;padding:10px 0;border-top:1px solid var(--line)}
+.v7line small{width:100%}
+.v7line span{font-variant-numeric:tabular-nums}
