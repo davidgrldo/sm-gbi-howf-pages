@@ -1128,3 +1128,7 @@ nav{flex:none;overflow:visible}
 .v7line{display:flex;gap:4px 10px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:14px;padding:10px 0;border-top:1px solid var(--line)}
 .v7line small{width:100%}
 .v7line span{font-variant-numeric:tabular-nums}
+#probeRounds{margin-left:8px;min-height:42px;min-width:82px;padding:6px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;color:inherit}
+#stop8{color:#6a43cb;font-weight:700;padding:10px}
+#stop8[hidden]{display:none}
+.v7line,.v7line span,.traceMetrics strong{max-width:100%;overflow-wrap:anywhere;white-space:normal}
