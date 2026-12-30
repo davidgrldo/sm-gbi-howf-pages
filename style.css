@@ -1299,3 +1299,38 @@ body:has(#app .savebar) #toast.show{transform:translate(-50%,0)}
 @media(max-width:640px){
  .dutyRow .dutyRoles{grid-column:1/-1}
 }
+
+/* One name and one set of service roles, even when the team column is narrow. */
+.dutyBadges{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-width:0;max-width:100%;margin-top:4px}
+.dutyTag{display:inline-block;min-width:0;max-width:100%;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:0;padding:3px 8px;border-radius:7px;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.tone0{background:#efeaff;color:#593cb0}
+.tone1{background:#def7ee;color:#076a51}
+.tone2{background:#e6f1ff;color:#2456a4}
+.tone3{background:#fff0d9;color:#904708}
+.tone4{background:#fde9ef;color:#a12b55}
+.tone5{background:#e0f5fc;color:#10647c}
+.tone6{background:#f7e9ff;color:#81349a}
+.tone7{background:#eaf5d8;color:#486718}
+.tone8{background:#fce9df;color:#923e25}
+.tone9{background:#e7eef5;color:#3b536c}
+.monthPerson>span{display:block;flex:1;white-space:normal}
+.monthPerson{align-items:flex-start}
+.monthPerson .dutyTag{padding:2px 6px}
+.agendaRole .dutyBadges,.dutyPerson>.dutyBadges{margin:0;justify-content:flex-end}
+.dutyPerson>.dutyBadges{max-width:52%}
+.dutyMember{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.dutyMember .dutyBadges{margin:0}
+.evGroup .dutyMember{margin:10px 0}
+.hubNames:has(.dutyMember){display:grid;gap:10px}
+.listitem:has(+ .attendanceNote:not([hidden])){border-bottom:0;padding-bottom:10px}
+.attendanceNote[hidden]{display:none}
+.attendanceNote:not([hidden]){display:grid;gap:7px;min-width:0;margin:0 0 16px;padding:12px;background:#f8f7ff;border:1px solid #e6e1fa;border-radius:14px}
+.attendanceNote>span{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:3px;font-weight:700;font-size:14px}
+.attendanceNote small{font-size:12px;color:#65617b;font-weight:500}
+.attendanceNote textarea{font:inherit;font-size:16px;color:var(--ink);box-sizing:border-box;width:100%;min-width:0;min-height:68px;padding:10px 12px;border-radius:11px;resize:vertical;border:1px solid #dcd8ee;background:white;scroll-margin-block:110px 220px}
+.attendanceNote textarea:focus{outline:2px solid var(--purple);outline-offset:1px}
+.remarkText,.evTable td .remarkText{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;font-size:13px;color:#55516c;margin-top:5px}
+@media(max-width:550px){
+ .dutyPerson:has(.dutyBadges){align-items:flex-start;flex-direction:column;gap:6px}
+ .dutyPerson>.dutyBadges{justify-content:flex-start;max-width:100%;padding-left:0}
+}
