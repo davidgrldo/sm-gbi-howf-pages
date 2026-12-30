@@ -1208,3 +1208,19 @@ dialog>#releaseNotice{text-align:left;border-radius:10px;margin:12px 0}
  #awRoot .awLine>*{min-width:0}
  #awRoot .awFields{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Preview stays inside the dialog, including on narrow phones. */
+.importFile{display:grid;gap:8px;margin-top:16px;font-size:14px;font-weight:700;min-width:0}
+.importFile input{min-width:0;max-width:100%;width:100%;font-size:16px}
+.importReview{position:relative;max-height:43vh;max-height:43dvh;overflow:auto;overscroll-behavior:contain;list-style:none;padding:0;margin:14px 0;border:1px solid var(--line);border-radius:14px;font-size:14px;overflow-wrap:anywhere}
+.importReview>li{padding:13px 14px}
+.importReview>li+li{border-top:1px solid var(--line)}
+.importReview small,.importReview dt{color:var(--muted)}
+.importReview small,.importReview strong{display:block}
+.importReview strong{font-size:16px;margin:2px 0}
+.importReview dl{margin:8px 0 0}
+.importReview dl>div{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.65fr);gap:6px}
+.importReview dd{margin:0}
+.importReview .hasIssue{background:#fff5f4}
+.importReview ul{padding-left:18px;margin:6px 0 0;color:#99263e}
+#legacyOwner{display:block;margin-top:4px;width:100%;font-size:16px}
