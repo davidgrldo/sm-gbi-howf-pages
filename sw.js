@@ -1,8 +1,8 @@
 // Exact same-origin GET allowlist only. Never cache an API, redirected response or credential.
-const prefix='sm-gbi-howf-pages:static:',build='e0fcf3d346c42b7cd3',cacheName=prefix+build
+const prefix='sm-gbi-howf-pages:static:',build='ae25dee0dcd22ba688',cacheName=prefix+build
 const url=path=>new URL(path,self.registration.scope).href
 const shell=url('index.html'),root=url('./')
-const initial=['index.html','style.css?v=perf-11.1-gsm1','js/sm.js?v=perf-11.1','assets/jakarta.woff2','assets/icon.svg','assets/hero.webp'].map(url)
+const initial=['index.html','style.css?v=perf-11.1-gsm2','js/sm.js?v=perf-11.1','assets/jakarta.woff2','assets/icon.svg','assets/hero.webp'].map(url)
 const optional=['attendance','schedule','report','admin','ibadah','metrics'].map(n=>url('js/ui-'+n+'.js?v=perf-11.1'))
 const allowed=new Set([...initial,...optional,url('js/excel.js?v=perf-11.1'),url('js/exceljs.min.js')])
 // Keep only this build's static HTML in worker memory. No requests or API data.
@@ -16,8 +16,13 @@ function store(){
  return opened??=caches.open(cacheName).catch(err=>{opened=null;throw err})
 }
 async function asset(key,install=false){
- const res=await fetch(key,{credentials:'omit',cache:'no-cache',redirect:'error'})
- if(res.ok&&res.type==='basic'&&res.url===key){
+ // A CDN can still serve the previous index while a new worker is installing.
+ const verifyShell=key===shell&&install
+ const source=verifyShell?shell+'?build='+build:key
+ const options={credentials:'omit',cache:'no-cache',redirect:'error'}
+ if(verifyShell)options.integrity='sha256-lcAYH3TzV8FxSpx8zPun+3+9If+7xvHgwyo0/j5uejw='
+ const res=await fetch(source,options)
+ if(res.ok&&res.type==='basic'&&res.url===source){
   try{await (await store()).put(key,res.clone())}catch(err){if(install)throw err}
  }
  return res
@@ -42,6 +47,7 @@ self.addEventListener('fetch',event=>{
   const navigation=key===shell&&r.mode==='navigate'
   if(navigation&&html10)return serveHtml10(html10,start,true)
   const cached=await store().then(c=>c.match(key)).catch(()=>null)
+  if(!cached&&navigation)return fetch(r)
   if(!cached)return asset(key)
   if(!navigation)return cached
   // Keep the original stream on the fast path. Warm the next navigation off-path.
