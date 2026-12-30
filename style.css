@@ -1347,3 +1347,36 @@ body:has(#app .savebar) #toast.show{transform:translate(-50%,0)}
 .monthPerson small{font-size:11px;font-weight:600;color:#a26521}
 #subForm select,#subForm textarea{width:100%;max-width:100%}
 @media(max-width:480px){.subHistoryList .between{align-items:flex-start}.subHistoryList .between .secondary{flex-shrink:0}}
+
+/* A long status selector must never squeeze a name to a single character. */
+.listitem.dutyAttendance{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,38%);gap:12px;align-items:center}
+.dutyAttendance select{min-width:0;width:100%;max-width:100%;min-height:44px}
+.dutyAttendance .person,.attrow .attendancePerson{min-width:0;overflow-wrap:break-word;word-break:normal}
+.dutyAttendance .person>span:last-child,.attendancePerson>span:last-child{flex:1;min-width:0}
+.attendancePerson .nameHint{display:inline-flex;align-items:center;justify-content:flex-start;max-width:100%;gap:7px;padding:4px 0;color:inherit;background:transparent;min-height:38px;text-align:left;font:inherit}
+.nameHint b{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.nameHint svg{flex-shrink:0;color:#7151bd}
+.nameHint:is(:hover,:focus-visible,[aria-expanded=true]) b{color:#5934a9;text-decoration:underline;text-underline-offset:4px}
+.nameTip:not([hidden]){position:fixed;z-index:1500;display:block;max-width:min(310px,calc(100vw - 16px));border-radius:10px;background:#292342;color:white;padding:9px 13px;line-height:1.45;font-size:14px;font-weight:600;pointer-events:none;box-shadow:0 4px 18px #29234229;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.transfer{display:grid;min-width:0;max-width:100%;gap:5px;border-left:3px solid #70b59b;border-radius:6px;background:#f5faf8;padding:8px 9px;margin:6px 0;font-size:13px;line-height:1.4;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.transfer .dutyBadges{justify-content:flex-start;margin:0}
+.transferLine{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;min-width:0}
+.transferLine s{color:#686679;text-decoration-thickness:1.3px}
+.transferLine.newDuty{color:#076448}
+.transferLine .reason{display:inline-flex;align-items:center;background:#d5f3e6;color:#07583e;padding:2px 7px;border-radius:8px;font-size:11px;font-weight:750;line-height:1.5}
+.transferLine .sick{color:#a32138;background:#ffe5e9}
+.transferLine .leave{color:#954609;background:#ffead6}
+.transferLine .other{color:#725304;background:#fff1b9}
+.agendaLine>.transfer{grid-column:1/-1;width:100%}
+.evTitle:has(.transfer),.hubLine:has(.transfer)>div{min-width:0}
+@media(max-width:520px){
+ .listitem.dutyAttendance{grid-template-columns:minmax(0,1fr) 44%;gap:8px}
+ .dutyAttendance select{font-size:14px;padding-inline:8px}
+ .dutyAttendance .tile{width:32px;height:32px;min-width:32px}
+ .dutyAttendance .person{gap:6px}
+ .attrow .attendancePerson{width:100%}
+}
+@media(max-width:389px){
+ .listitem.dutyAttendance{grid-template-columns:minmax(0,1fr);gap:7px}
+}
+.servedDates .recapChange{display:block;white-space:normal;overflow-wrap:anywhere;color:#166650;margin-top:5px;font-size:12px}
