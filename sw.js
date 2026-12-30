@@ -1,11 +1,17 @@
 // Exact same-origin GET allowlist only. Never cache an API, redirected response or credential.
-const prefix='sm-gbi-howf-pages:static:',build='9278cc5e92e7a22c7b',cacheName=prefix+build
+const prefix='sm-gbi-howf-pages:static:',build='f753863cc2039f2cc6',cacheName=prefix+build
 const url=path=>new URL(path,self.registration.scope).href
 const shell=url('index.html'),root=url('./')
-const initial=['index.html','style.css?v=contacts-1','js/sm.js?v=contacts-1','assets/jakarta.woff2','assets/icon.svg','assets/hero.webp'].map(url)
-const optional=['attendance','schedule','report','admin','ibadah','metrics'].map(n=>url('js/ui-'+n+'.js?v=contacts-1'))
-const allowed=new Set([...initial,...optional,url('js/excel.js?v=contacts-1'),url('js/exceljs.min.js')])
-let opened
+const initial=['index.html','style.css?v=perf-10.1','js/sm.js?v=perf-10.1','assets/jakarta.woff2','assets/icon.svg','assets/hero.webp'].map(url)
+const optional=['attendance','schedule','report','admin','ibadah','metrics'].map(n=>url('js/ui-'+n+'.js?v=perf-10.1'))
+const allowed=new Set([...initial,...optional,url('js/excel.js?v=perf-10.1'),url('js/exceljs.min.js')])
+// Keep only this build's static HTML in worker memory. No requests or API data.
+let opened,html10
+function serveHtml10(res,start,hit){
+ const headers=new Headers(res.headers)
+ headers.append('Server-Timing','howfcache;dur='+(performance.now()-start).toFixed(2)+(hit?', howfmemory;dur=0':''))
+ return new Response(res.body,{status:res.status,headers})
+}
 function store(){
  return opened??=caches.open(cacheName).catch(err=>{opened=null;throw err})
 }
@@ -33,11 +39,16 @@ self.addEventListener('fetch',event=>{
  if(!allowed.has(key))return
  event.respondWith((async()=>{
   const start=performance.now()
+  const navigation=key===shell&&r.mode==='navigate'
+  if(navigation&&html10)return serveHtml10(html10,start,true)
   const cached=await store().then(c=>c.match(key)).catch(()=>null)
   if(!cached)return asset(key)
-  if(key!==shell||r.mode!=='navigate')return cached
-  const headers=new Headers(cached.headers)
-  headers.append('Server-Timing','howfcache;dur='+(performance.now()-start).toFixed(2))
-  return new Response(cached.body,{status:cached.status,headers})
+  if(!navigation)return cached
+  // Keep the original stream on the fast path. Warm the next navigation off-path.
+  const saved=cached.clone()
+  event.waitUntil(saved.arrayBuffer().then(body=>{
+   if(body.byteLength<65536)html10={body,status:saved.status,headers:saved.headers}
+  }).catch(()=>{}))
+  return serveHtml10(cached,start,false)
  })())
 })

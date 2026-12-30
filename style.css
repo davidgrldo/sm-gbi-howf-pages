@@ -1146,3 +1146,12 @@ button.childEntry{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax
 #stop8{color:#6a43cb;font-weight:700;padding:10px}
 #stop8[hidden]{display:none}
 .v7line,.v7line span,.traceMetrics strong{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+
+/* Keep the page stationary during an in-app refresh, including unsaved forms. */
+@media (pointer:coarse){
+ html:has(body:not(.loginMode)),body:not(.loginMode){overscroll-behavior-y:contain}
+}
+#pull10{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--pull,0px));left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;pointer-events:none;z-index:1001;padding:10px 16px;border:1px solid var(--line);border-radius:24px;box-shadow:0 5px 20px #25223b20;background:white;color:var(--purple);font-size:14px;font-weight:750}
+.loginMode #pull10,#pull10[hidden]{display:none}
+.run10{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:16px 0;font-size:13px;color:var(--muted)}
+.run10 button{min-height:44px}
