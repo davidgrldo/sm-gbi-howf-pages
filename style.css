@@ -1262,3 +1262,23 @@ body:has(#app .savebar) #toast.show{transform:translate(-50%,0)}
 #modal .saveWarning,.savedImport{overflow-wrap:anywhere;padding:12px;border-radius:12px;margin:12px 0}
 #modal .saveWarning{background:#fff1f2;color:#991b36}
 .savedImport{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#e5f8ef;color:#176443}
+/* Roles attached to one person, both in class profiles and on duty. */
+#editor .job{align-items:start}
+.rolePicker,.dutyRoles{display:grid;gap:6px;min-width:0;text-align:left;font-size:14px;font-weight:700}
+.rolePicker select{width:100%;min-width:0;min-height:44px}
+.rolePicker summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--purple);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.rolePicker details{min-width:0}
+.extraRoles{display:flex;flex-wrap:wrap;gap:6px}
+.rolePicker .alsoRole{display:flex;align-items:center;justify-content:flex-start;gap:5px;min-height:44px;padding:7px 10px;max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:13px;border:1px solid var(--line);border-radius:10px;color:#55516b;background:white}
+.rolePicker .alsoRole[aria-pressed=true]{background:var(--light);border-color:#bfaefa;color:#5633b6}
+.rolePicker .alsoRole[aria-pressed=false] svg,.rolePicker[hidden],.rolePicker .alsoRole[hidden]{display:none}
+.rolePicker .alsoRole svg{flex:none}
+.dutyRow:has(details[open]){align-items:start}
+.dutyRow:has(details[open])>.icon{align-self:start;margin-top:24px}
+.monthPerson small,.agendaRole .badge,.readGroup .badge{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:700px){
+ #editor .job:has(.rolePicker:not([hidden])){grid-template-columns:minmax(0,1fr);gap:2px}
+ #editor .job .rolePicker{grid-column:1/-1}
+ #editor .job .rolePicker select,.dutyRow .rolePicker select{font-size:16px}
+ .dutyRow .dutyRoles{grid-column:1/-1}
+}
