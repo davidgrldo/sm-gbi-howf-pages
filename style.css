@@ -1,4 +1,4 @@
-@font-face{font-family:Jakarta;src:url(assets/jakarta.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:Jakarta;src:url(assets/jakarta.woff2?v=153fc85b70298bee);font-weight:200 800;font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#26243e;--muted:#74758c;--purple:#6d49df;--line:#e9e8f1;--light:#f2eeff;--soft:#f8f8fc;--green:#098d68;--red:#c34254}
 body{margin:0;background:var(--soft);color:var(--ink);font:500 16px/1.5 Jakarta,sans-serif}
@@ -36,7 +36,7 @@ p{color:var(--muted)}
 small,.sub{display:block;color:var(--muted);font-size:13px;font-weight:500;line-height:1.5}
 strong,b{font-weight:750}
 .hero{border-radius:24px;overflow:hidden;position:relative;background:#ebe6fc;isolation:isolate;display:flex;align-items:center;padding:34px 3.5%;min-height:clamp(216px,17.5vw,244px)}
-.hero:before{content:"";position:absolute;inset:0 0 0 auto;width:72%;z-index:-1;background:url(assets/hero.webp) right 40% / 100% auto no-repeat;mask-image:linear-gradient(90deg,transparent,#000 25%)}
+.hero:before{content:"";position:absolute;inset:0 0 0 auto;width:72%;z-index:-1;background:url(assets/hero.webp?v=7ea368386ec2a108) right 40% / 100% auto no-repeat;mask-image:linear-gradient(90deg,transparent,#000 25%)}
 .hero h1{font-size:clamp(32px,2.8vw,40px);color:#302356;letter-spacing:-1.6px}
 .hero p{margin:7px 0 24px;color:#635c7d;font-weight:500;font-size:16px}
 .primary,.secondary,.danger,.soft{min-height:44px;padding:11px 17px;gap:9px;border-radius:12px;white-space:nowrap}
@@ -1164,3 +1164,9 @@ button.childEntry{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax
 #insight11 select{min-height:44px;min-width:78px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:white}
 #insight11 summary{cursor:pointer;font-size:14px;line-height:1.5;font-weight:700;padding:10px 0}
 #insight11 small{overflow-wrap:anywhere}
+
+.appVersion{display:flex;justify-content:space-between;align-items:baseline;gap:5px 12px;flex-wrap:wrap;margin-top:20px;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+.appVersion span{font:13px/1.5 ui-monospace,monospace;color:#635b81;overflow-wrap:anywhere}
+#releaseNotice{background:var(--light);color:#5033a4;font-size:14px;line-height:1.45;padding:10px 16px;text-align:center}
+body>#releaseNotice{position:sticky;top:0;z-index:4}
+dialog>#releaseNotice{text-align:left;border-radius:10px;margin:12px 0}

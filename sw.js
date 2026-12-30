@@ -1,10 +1,13 @@
 // Exact same-origin GET allowlist only. Never cache an API, redirected response or credential.
-const prefix='sm-gbi-howf-pages:static:',build='ae25dee0dcd22ba688',cacheName=prefix+build
+const prefix='sm-gbi-howf-pages:static:',build='53dec2a4d6fb86d8',cacheName=prefix+build
 const url=path=>new URL(path,self.registration.scope).href
 const shell=url('index.html'),root=url('./')
-const initial=['index.html','style.css?v=perf-11.1-gsm2','js/sm.js?v=perf-11.1','assets/jakarta.woff2','assets/icon.svg','assets/hero.webp'].map(url)
-const optional=['attendance','schedule','report','admin','ibadah','metrics'].map(n=>url('js/ui-'+n+'.js?v=perf-11.1'))
-const allowed=new Set([...initial,...optional,url('js/excel.js?v=perf-11.1'),url('js/exceljs.min.js')])
+const core=[{"url":"style.css?v=cabc200e44c8ebe9","integrity":"sha256-yrwgDkTI6+mZSyzY3DJXDYeoxvDv/1zNUaCCuBeeF9E="},{"url":"js/sm.js?v=7242a8232fe963f5","integrity":"sha256-ckKoIy/pY/XpABFkClGlDk1KlHOqryhCmbQeTuLsXJI="},{"url":"assets/jakarta.woff2?v=153fc85b70298bee","integrity":"sha256-FT/IW3Api+6x1hpfcjMxZJ5/I7t3MCpm5hyz4vvbXnk="},{"url":"assets/icon.svg?v=2743bf3e2b99a18a","integrity":"sha256-J0O/PiuZoYouahImC3+vgUBEFOXvHcoGefWEtfzOmoU="},{"url":"assets/hero.webp?v=7ea368386ec2a108","integrity":"sha256-fqNoOG7CoQgnqRXRdUGwJ1esmGajz3eUSDgsQPUKD+4="}],optional=[{"url":"js/ui-attendance.js?v=8161672557e20af3","integrity":"sha256-gWFnJVfiCvOtCSzo8anvAGVi5LL2DdIJZlaj8aPUyog="},{"url":"js/ui-schedule.js?v=71854550d07f995b","integrity":"sha256-cYVFUNB/mVub7BPZSG717WDh0UvUB5EI6Wlymz1s32I="},{"url":"js/ui-report.js?v=eb1055571bc116d9","integrity":"sha256-6xBVVxvBFtmOGLTwVNubySNboD7Z3TG+QcHA5YJeVD0="},{"url":"js/ui-admin.js?v=9ecdd04e4c05f299","integrity":"sha256-ns3QTkwF8pkLlgPBPpbdPGIyjPkZC37pn8rlw31JfEo="},{"url":"js/ui-ibadah.js?v=d7c8e890bbcb8559","integrity":"sha256-18jokLvLhVlwh4IsGQ1j85XYWifBS5FChz15Sc+qK1E="},{"url":"js/ui-metrics.js?v=165a9411fb5fee99","integrity":"sha256-FlqUEftf7plA4PQgdcTIafyLh/6hpY3+V1JPFxYxOlg="},{"url":"js/excel.js?v=771672975e886bbe","integrity":"sha256-dxZyl16Ia76DOPfDPjqMEea1wRM0Y8D91H6nUg4xhDA="},{"url":"js/exceljs.min.js?v=6a117e88e5f031b6","integrity":"sha256-ahF+iOXwMbY9Z0G5tEHSv2YiEsLtS+8Y+mi4OBLFLZA="}]
+const initial=[shell,...core.map(entry=>url(entry.url))]
+const allowed=new Map([[shell,'sha256-beYVfBaarzOAKRwxd0cE7aN4AmdpQ2AHZBn+r9QNIGg='],...[...core,...optional].map(entry=>[url(entry.url),entry.integrity])])
+self.addEventListener('message',event=>{
+ if(event.data==='howf:build')event.ports[0]?.postMessage(build)
+})
 // Keep only this build's static HTML in worker memory. No requests or API data.
 let opened,html10
 function serveHtml10(res,start,hit){
@@ -20,22 +23,24 @@ async function asset(key,install=false){
  const verifyShell=key===shell&&install
  const source=verifyShell?shell+'?build='+build:key
  const options={credentials:'omit',cache:'no-cache',redirect:'error'}
- if(verifyShell)options.integrity='sha256-lcAYH3TzV8FxSpx8zPun+3+9If+7xvHgwyo0/j5uejw='
+ options.integrity=allowed.get(key)
  const res=await fetch(source,options)
- if(res.ok&&res.type==='basic'&&res.url===source){
-  try{await (await store()).put(key,res.clone())}catch(err){if(install)throw err}
- }
+ if(!res.ok||res.type!=='basic'||res.url!==source)throw Error('Aset tidak valid')
+ try{await (await store()).put(key,res.clone())}catch(err){if(install)throw err}
  return res
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
- const responses=await Promise.all(initial.map(key=>asset(key,true)))
- if(!responses.every(r=>r.ok))throw Error('Aset belum lengkap')
+ const results=await Promise.allSettled(initial.map(key=>asset(key,true)))
+ if(results.some(result=>result.status==='rejected')){
+  await caches.delete(cacheName)
+  throw Error('Aset belum lengkap')
+ }
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ await self.clients.claim()
  const keys=await caches.keys()
  await Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)))
- await self.clients.claim()
 })()))
 self.addEventListener('fetch',event=>{
  const r=event.request
