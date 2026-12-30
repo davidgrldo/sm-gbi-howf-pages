@@ -1,10 +1,10 @@
 // Exact same-origin GET allowlist only. Never cache an API, redirected response or credential.
-const prefix='sm-gbi-howf-pages:static:',build='3233039ed0642f273b',cacheName=prefix+build
+const prefix='sm-gbi-howf-pages:static:',build='9278cc5e92e7a22c7b',cacheName=prefix+build
 const url=path=>new URL(path,self.registration.scope).href
 const shell=url('index.html'),root=url('./')
-const initial=['index.html','style.css?v=perf-9','js/sm.js?v=perf-9','assets/jakarta.woff2','assets/icon.svg','assets/hero.webp'].map(url)
-const optional=['attendance','schedule','report','admin','ibadah','metrics'].map(n=>url('js/ui-'+n+'.js?v=perf-9'))
-const allowed=new Set([...initial,...optional,url('js/excel.js?v=perf-9'),url('js/exceljs.min.js')])
+const initial=['index.html','style.css?v=contacts-1','js/sm.js?v=contacts-1','assets/jakarta.woff2','assets/icon.svg','assets/hero.webp'].map(url)
+const optional=['attendance','schedule','report','admin','ibadah','metrics'].map(n=>url('js/ui-'+n+'.js?v=contacts-1'))
+const allowed=new Set([...initial,...optional,url('js/excel.js?v=contacts-1'),url('js/exceljs.min.js')])
 let opened
 function store(){
  return opened??=caches.open(cacheName).catch(err=>{opened=null;throw err})

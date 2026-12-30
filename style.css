@@ -644,7 +644,7 @@ body:not(.loginMode) .hero{padding:20px 15px 15px}
 .panelhead h3{flex:1 1 45%}
 .panelhead .text{margin:0}
 .formgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.formgrid label:has(input[type=date]),.formgrid label:has(input[type=time]),.formgrid label:has(select[name=role]){grid-column:1/-1}
+.formgrid:has(input[name=childPhone]) label:has(select[name=gender]),.formgrid label:has(input[type=date]),.formgrid label:has(input[type=time]),.formgrid label:has(select[name=role]){grid-column:1/-1}
 #accountForm label{grid-column:1/-1}
 .title .actions>.filter:has(input[type=date]){flex-basis:100%}
 .title .actions>.filter span{max-width:none;min-width:0}
@@ -1128,7 +1128,21 @@ nav{flex:none;overflow:visible}
 .v7line{display:flex;gap:4px 10px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:14px;padding:10px 0;border-top:1px solid var(--line)}
 .v7line small{width:100%}
 .v7line span{font-variant-numeric:tabular-nums}
-#probeRounds{margin-left:8px;min-height:42px;min-width:82px;padding:6px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;color:inherit}
+.probeControls,.probeControls label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.probeControls label{gap:8px;font-weight:700;font-size:14px}
+.probeControls .actions{gap:8px}
+.probeControls button,#probeRounds{min-height:48px}
+#probeRounds{width:92px}
+@media(max-width:600px){
+ .probeControls,.probeControls label,.probeControls .actions{display:grid;grid-template-columns:minmax(0,1fr)}
+ .probeControls button,#probeRounds{width:100%}
+}
+.childContact{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+button.childEntry{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,32%)}
+@media(max-width:700px){
+ button.childEntry{grid-template-columns:minmax(0,1fr);gap:4px}
+ .childContact{margin:0;font-size:12px}
+}
 #stop8{color:#6a43cb;font-weight:700;padding:10px}
 #stop8[hidden]{display:none}
 .v7line,.v7line span,.traceMetrics strong{max-width:100%;overflow-wrap:anywhere;white-space:normal}
