@@ -1,5 +1,5 @@
 // Exact same-origin GET allowlist only. Never cache an API, redirected response or credential.
-const prefix='sm-gbi-howf-pages:static:',build='f753863cc2039f2cc6',cacheName=prefix+build
+const prefix='sm-gbi-howf-pages:static:',build='361c5f9b7c9d53dc91',cacheName=prefix+build
 const url=path=>new URL(path,self.registration.scope).href
 const shell=url('index.html'),root=url('./')
 const initial=['index.html','style.css?v=perf-10.1','js/sm.js?v=perf-10.1','assets/jakarta.woff2','assets/icon.svg','assets/hero.webp'].map(url)
