@@ -294,7 +294,12 @@ nav button{font-size:11px}
 .job:has(input:not(:checked)) label{grid-column:1/-1}
 .job:has(input:not(:checked)) select{display:none}
 .formgrid .job label{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:39px;overflow-wrap:anywhere}
-.job input{accent-color:var(--purple);width:19px;height:19px;flex:none;margin:0;cursor:pointer}
+.job input{accent-color:var(--purple);width:19px;height:19px;flex:none;margin:0;padding:0;cursor:pointer}
+.job label span{min-width:0}
+@media(max-width:480px){
+ .job{grid-template-columns:minmax(0,1fr);gap:4px}
+ .formgrid .job label{min-height:44px}
+}
 .jobTags,.jobTag,.listitem .end{display:flex;align-items:center}
 .jobTags{gap:6px 20px;flex-wrap:wrap;margin-top:5px}
 .jobTag{gap:8px;font-size:13px;color:#656379;flex-wrap:wrap}
@@ -996,7 +1001,7 @@ nav{flex:none;overflow:visible}
  .evTable td small:empty{display:none}
  .evTable .badge{font-size:12px;padding:5px 9px}
  .title,.between,.dutyContext,.jobTag{overflow-wrap:anywhere}
- .formgrid label input,.formgrid label select{min-width:0;width:100%}
+ .formgrid label input:not([type=checkbox],[type=radio]),.formgrid label select{min-width:0;width:100%}
 }
 @media(max-width:640px){
  #teamRows .dutyRow,.evGroup .dutyRow{grid-template-columns:minmax(0,1fr) 44px;align-items:center}

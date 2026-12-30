@@ -1,8 +1,8 @@
 // Exact same-origin GET allowlist only. Never cache an API, redirected response or credential.
-const prefix='sm-gbi-howf-pages:static:',build='58c7b02d085bb58f33',cacheName=prefix+build
+const prefix='sm-gbi-howf-pages:static:',build='e0fcf3d346c42b7cd3',cacheName=prefix+build
 const url=path=>new URL(path,self.registration.scope).href
 const shell=url('index.html'),root=url('./')
-const initial=['index.html','style.css?v=perf-11.1','js/sm.js?v=perf-11.1','assets/jakarta.woff2','assets/icon.svg','assets/hero.webp'].map(url)
+const initial=['index.html','style.css?v=perf-11.1-gsm1','js/sm.js?v=perf-11.1','assets/jakarta.woff2','assets/icon.svg','assets/hero.webp'].map(url)
 const optional=['attendance','schedule','report','admin','ibadah','metrics'].map(n=>url('js/ui-'+n+'.js?v=perf-11.1'))
 const allowed=new Set([...initial,...optional,url('js/excel.js?v=perf-11.1'),url('js/exceljs.min.js')])
 // Keep only this build's static HTML in worker memory. No requests or API data.
