@@ -1273,12 +1273,29 @@ body:has(#app .savebar) #toast.show{transform:translate(-50%,0)}
 .rolePicker .alsoRole[aria-pressed=true]{background:var(--light);border-color:#bfaefa;color:#5633b6}
 .rolePicker .alsoRole[aria-pressed=false] svg,.rolePicker[hidden],.rolePicker .alsoRole[hidden]{display:none}
 .rolePicker .alsoRole svg{flex:none}
-.dutyRow:has(details[open]){align-items:start}
-.dutyRow:has(details[open])>.icon{align-self:start;margin-top:24px}
 .monthPerson small,.agendaRole .badge,.readGroup .badge{overflow-wrap:anywhere;white-space:normal}
 @media(max-width:700px){
  #editor .job:has(.rolePicker:not([hidden])){grid-template-columns:minmax(0,1fr);gap:2px}
  #editor .job .rolePicker{grid-column:1/-1}
- #editor .job .rolePicker select,.dutyRow .rolePicker select{font-size:16px}
+ #editor .job .rolePicker select{font-size:16px}
+}
+/* The same duty choices appear in the schedule dialog and event groups. */
+.dutyRoles .rolePrompt,.dutyRoles .roleWarning{font-size:13px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}
+.dutyRoles .rolePrompt{padding:11px 0;color:#686581}
+.dutyRoles .roleWarning{background:#fff3dd;color:#754504;padding:9px 11px;border-radius:9px}
+.dutyChoices{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.dutyRow .dutyRoles label.dutyChoice{
+ display:flex;align-items:center;gap:8px;max-width:100%;padding:8px 10px;min-height:44px;
+ color:#514e69;background:white;border:1px solid var(--line);border-radius:10px;
+ cursor:pointer;font-size:13px;line-height:1.4;overflow-wrap:anywhere
+}
+.dutyRow .dutyRoles label.dutyChoice:has(:checked){color:#5435b5;background:#f2eeff;border-color:#c3b4f6}
+.dutyRow .dutyChoice input[type=checkbox]{width:18px;height:18px;flex:none;margin:0;padding:0;accent-color:var(--purple)}
+.dutyRow .dutyRoles label.dutyChoice:has(:disabled){cursor:default}
+.dutyRoles .resetRoles{font-size:13px;padding:6px;min-height:44px;white-space:normal}
+.dutyRow .dutyRoles:has(.roleWarning){grid-column:1/-1}
+.dutyRow:has(.roleWarning)>.icon{grid-column:-2;grid-row:1}
+.dutyRow:has(.roleWarning)>label:first-child{grid-column:1/-2}
+@media(max-width:640px){
  .dutyRow .dutyRoles{grid-column:1/-1}
 }
