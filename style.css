@@ -1380,3 +1380,26 @@ body:has(#app .savebar) #toast.show{transform:translate(-50%,0)}
  .listitem.dutyAttendance{grid-template-columns:minmax(0,1fr);gap:7px}
 }
 .servedDates .recapChange{display:block;white-space:normal;overflow-wrap:anywhere;color:#166650;margin-top:5px;font-size:12px}
+
+/* The weekly card may be narrow even on a wide two-column dashboard. */
+.classDuty>.between:first-child{flex-wrap:wrap;gap:10px 12px}
+.classDuty>.between:first-child>.person{flex:1 0 max-content;max-width:100%;min-width:0}
+.classDuty h3{min-width:0;word-break:normal;overflow-wrap:break-word}
+.classDuty .dutyActions{flex-wrap:wrap;max-width:100%;gap:6px}
+.classDuty .dutyActions button{min-height:44px}
+.classDuty .dutyActions .icon{min-width:44px}
+.classDuty .dutyActions .secondary{padding:8px 12px}
+.versionCheck{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;width:100%}
+.versionCheck small{flex:1 1 140px}
+.versionCheck .text{min-height:44px}
+@media(max-width:520px){
+ .classDuty>.between:first-child:has(.dutyActions .secondary)>.person{flex-basis:100%}
+ .classDuty .dutyActions:has(.secondary){width:100%;margin-bottom:6px}
+ .classDuty .dutyActions .secondary{flex:1 0 auto;gap:6px;padding-inline:8px}
+ .classDuty .dutyActions .text{padding-inline:6px}
+}
+@media(max-width:355px){
+ .classDuty .dutyActions button{font-size:13px;gap:4px}
+ .classDuty .dutyActions .secondary{padding-inline:5px;gap:4px}
+ .classDuty .dutyActions .text{padding-inline:3px}
+}
